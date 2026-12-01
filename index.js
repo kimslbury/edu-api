@@ -18,9 +18,11 @@ app.get('/token', (req, res) => {
 
 // Inicia o servidor
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`EduLearn User Service (vulnerável) rodando na porta ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`EduLearn User Service rodando na porta ${PORT}`);
+  });
+}
 
 // Calcula apenas expressões aritméticas, sem executar código arbitrário.
 function calculate(input) {
@@ -72,3 +74,5 @@ app.get('/calc', (req, res) => {
   const expr = req.query.expr || '2+2';
   res.json({ result: calculate(expr) });
 });
+
+module.exports = { app, calculate };
